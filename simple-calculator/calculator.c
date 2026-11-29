@@ -29,17 +29,14 @@ void calculate_operation(int choice, int num1, int num2)
             result = num1 + num2;
             printf("Result: %d\n", result);
             break;
-
         case 2:
             result = num1 - num2;
             printf("Result: %d\n", result);
             break;
-
         case 3:
             result = num1 * num2;
             printf("Result: %d\n", result);
             break;
-
         case 4:
             if (num2 == 0)
             {
@@ -68,7 +65,6 @@ int main(void)
     while (1)
     {
         print_menu();
-
         printf("Choice: ");
 
         if (scanf("%d", &choice) != 1)
@@ -85,7 +81,7 @@ int main(void)
 
         if (choice < 1 || choice > 4)
         {
-            printf("Invalid option!\n");
+            printf("Invalid choice\n");
             continue;
         }
 
