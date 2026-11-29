@@ -40,12 +40,11 @@ void calculate_operation(int choice, int num1, int num2)
         case 4:
             if (num2 == 0)
             {
-                printf("Error: Division by zero!\n");
+                printf("Error: division by zero\n");
             }
             else
             {
-                result = num1 / num2;
-                printf("Result: %d\n", result);
+                printf("Result: %.10g\n", (double) num1 / num2);
             }
             break;
     }

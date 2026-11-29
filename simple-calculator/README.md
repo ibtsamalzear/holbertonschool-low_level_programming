@@ -33,9 +33,9 @@ Run the program using:
 ## Numeric Behavior
 
 - The program uses integer input.
-- Arithmetic results are integers.
-- Integer division discards the fractional part.
-- Division by zero is prevented.
+- Addition, subtraction, and multiplication return integer results.
+- Division returns a decimal result when needed.
+- Division by zero displays an error message.
 
 ## Input Validation
 
@@ -45,6 +45,5 @@ Run the program using:
 
 ## Known Limitations
 
-- Decimal numbers are not supported.
-- Integer division does not return decimal results.
-
+- Decimal numbers are not supported as input.
+- Addition, subtraction, and multiplication use integer values.
