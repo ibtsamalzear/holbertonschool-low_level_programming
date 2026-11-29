@@ -41,7 +41,7 @@ Run the program using:
 
 - Menu choices must be integers between 0 and 4.
 - Invalid menu options display an error message.
-- Non-numeric input handling is limited.
+- Non-numeric input displays an error message and prompts the user again.
 
 ## Known Limitations
 

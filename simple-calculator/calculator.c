@@ -14,6 +14,18 @@ void print_menu(void)
 }
 
 /**
+ * clear_input_buffer - clears the remaining characters from input
+ */
+void clear_input_buffer(void)
+{
+    int c;
+
+    while ((c = getchar()) != '\n' && c != EOF)
+    {
+    }
+}
+
+/**
  * calculate_operation - performs the selected arithmetic operation
  * @choice: the operation selected by the user
  * @num1: the first number
@@ -53,7 +65,7 @@ void calculate_operation(int choice, int num1, int num2)
 /**
  * main - runs the simple calculator
  *
- * Return: 0 on success, 1 on input error
+ * Return: 0 on success
  */
 int main(void)
 {
@@ -68,8 +80,11 @@ int main(void)
 
         if (scanf("%d", &choice) != 1)
         {
-            printf("Invalid input!\n");
-            return (1);
+            if (feof(stdin))
+                return (0);
+            clear_input_buffer();
+            printf("Invalid choice\n");
+            continue;
         }
 
         if (choice == 0)
@@ -85,17 +100,23 @@ int main(void)
         }
 
         printf("A: ");
-        if (scanf("%d", &num1) != 1)
+        while (scanf("%d", &num1) != 1)
         {
-            printf("Invalid input!\n");
-            return (1);
+            if (feof(stdin))
+                return (0);
+            clear_input_buffer();
+            printf("Invalid number\n");
+            printf("A: ");
         }
 
         printf("B: ");
-        if (scanf("%d", &num2) != 1)
+        while (scanf("%d", &num2) != 1)
         {
-            printf("Invalid input!\n");
-            return (1);
+            if (feof(stdin))
+                return (0);
+            clear_input_buffer();
+            printf("Invalid number\n");
+            printf("B: ");
         }
 
         calculate_operation(choice, num1, num2);
