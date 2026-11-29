@@ -85,14 +85,14 @@ int main(void)
             continue;
         }
 
-        printf("Enter first number: ");
+        printf("A: ");
         if (scanf("%d", &num1) != 1)
         {
             printf("Invalid input!\n");
             return (1);
         }
 
-        printf("Enter second number: ");
+        printf("B: ");
         if (scanf("%d", &num2) != 1)
         {
             printf("Invalid input!\n");
