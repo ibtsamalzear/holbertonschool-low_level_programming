@@ -4,66 +4,38 @@
 #include <string.h>
 
 /**
- * get_first_char - gets the first key character
+ * generate_first_three - generates the first three key characters
  * @username: the username
  * @codex: the character set
- *
- * Return: the first key character
+ * @password: the password buffer
  */
-char get_first_char(char *username, char *codex)
+void generate_first_three(char *username, char *codex, char *password)
 {
-	int len;
+	int i, len, sum, product;
 
 	len = strlen(username);
-	return (codex[(len ^ 59) & 63]);
-}
-
-/**
- * get_second_char - gets the second key character
- * @username: the username
- * @codex: the character set
- *
- * Return: the second key character
- */
-char get_second_char(char *username, char *codex)
-{
-	int i, sum;
+	password[0] = codex[(len ^ 59) & 63];
 
 	sum = 0;
-	for (i = 0; username[i] != '\0'; i++)
+	for (i = 0; i < len; i++)
 		sum += username[i];
-
-	return (codex[(sum ^ 79) & 63]);
-}
-
-/**
- * get_third_char - gets the third key character
- * @username: the username
- * @codex: the character set
- *
- * Return: the third key character
- */
-char get_third_char(char *username, char *codex)
-{
-	int i, product;
+	password[1] = codex[(sum ^ 79) & 63];
 
 	product = 1;
-	for (i = 0; username[i] != '\0'; i++)
+	for (i = 0; i < len; i++)
 		product *= username[i];
-
-	return (codex[(product ^ 85) & 63]);
+	password[2] = codex[(product ^ 85) & 63];
 }
 
 /**
- * get_fourth_char - gets the fourth key character
+ * generate_last_three - generates the last three key characters
  * @username: the username
  * @codex: the character set
- *
- * Return: the fourth key character
+ * @password: the password buffer
  */
-char get_fourth_char(char *username, char *codex)
+void generate_last_three(char *username, char *codex, char *password)
 {
-	int i, max;
+	int i, max, sum, value;
 
 	max = 0;
 	for (i = 0; username[i] != '\0'; i++)
@@ -71,44 +43,18 @@ char get_fourth_char(char *username, char *codex)
 		if (username[i] > max)
 			max = username[i];
 	}
-
 	srand(max ^ 14);
-	return (codex[rand() & 63]);
-}
-
-/**
- * get_fifth_char - gets the fifth key character
- * @username: the username
- * @codex: the character set
- *
- * Return: the fifth key character
- */
-char get_fifth_char(char *username, char *codex)
-{
-	int i, sum;
+	password[0] = codex[rand() & 63];
 
 	sum = 0;
 	for (i = 0; username[i] != '\0'; i++)
 		sum += username[i] * username[i];
+	password[1] = codex[(sum ^ 239) & 63];
 
-	return (codex[(sum ^ 239) & 63]);
-}
-
-/**
- * get_sixth_char - gets the sixth key character
- * @username: the username
- * @codex: the character set
- *
- * Return: the sixth key character
- */
-char get_sixth_char(char *username, char *codex)
-{
-	int i, value;
-
+	value = 0;
 	for (i = 0; i < username[0]; i++)
 		value = rand();
-
-	return (codex[(value ^ 229) & 63]);
+	password[2] = codex[(value ^ 229) & 63];
 }
 
 /**
@@ -128,14 +74,11 @@ int main(int argc, char *argv[])
 
 	codex = "A-CHRDw87lNS0E9B2TibgpnMVys5XzvtOGJcYLU+4mjW6fxqZeF3Qa1rPhdKIouk";
 
-	password[0] = get_first_char(argv[1], codex);
-	password[1] = get_second_char(argv[1], codex);
-	password[2] = get_third_char(argv[1], codex);
-	password[3] = get_fourth_char(argv[1], codex);
-	password[4] = get_fifth_char(argv[1], codex);
-	password[5] = get_sixth_char(argv[1], codex);
-	password[6] = '\0';
+	generate_first_three(argv[1], codex, password);
+	generate_last_three(argv[1], codex, password + 3);
 
+	password[6] = '\0';
 	printf("%s", password);
+
 	return (0);
 }
